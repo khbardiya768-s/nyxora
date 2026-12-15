@@ -1,0 +1,6 @@
+media/
+data/
+desktop/src/bin/
+desktop/src/obj/
+.vs/
+*.user
