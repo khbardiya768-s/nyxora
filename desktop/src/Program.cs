@@ -11,7 +11,7 @@ internal static class Program
     [STAThread]
     private static void Main()
     {
-        _mutex = new Mutex(true, @"Local\MyMusicLibrary.Desktop.SingleInstance", out var isFirst);
+        _mutex = new Mutex(true, @"Local\NYXORA.Desktop.SingleInstance", out var isFirst);
         if (!isFirst)
         {
             BringExistingToFront();
@@ -44,8 +44,8 @@ internal static class Program
         try
         {
             MessageBox.Show(
-                "My Music Library hit an unexpected problem:\r\n\r\n" + ex.Message,
-                "My Music Library",
+                "NYXORA hit an unexpected problem:\r\n\r\n" + ex.Message,
+                "NYXORA",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
         }

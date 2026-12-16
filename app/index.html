@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Music Library</title>
+<title>NYXORA</title>
 <meta name="theme-color" content="#06050b">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" href="app/favicon.png">
@@ -14,6 +14,13 @@
     src:url("app/vazirmatn.woff2") format("woff2");
     font-weight:100 900;
     font-style:normal;
+    font-display:swap;
+  }
+  @font-face{
+    font-family:"NYXORA Serif";
+    src:url("app/nyxora-serif.woff2") format("woff2");
+    font-weight:500;
+    font-style:italic;
     font-display:swap;
   }
 
@@ -1071,6 +1078,11 @@
   .nav-label,.field label,.divider,.keys h4,.side-card .stat span{text-transform:none;letter-spacing:.02em;font-weight:600}
   .vizwrap .vlabel{text-transform:none;letter-spacing:.02em;font-size:11px}
   .btn:disabled{cursor:not-allowed}
+  .brand-txt h1{font-weight:700;letter-spacing:.16em;font-size:16.5px}
+  .brand-txt .tagline{
+    font-family:"NYXORA Serif",Georgia,"Times New Roman",serif;font-style:italic;font-weight:500;
+    font-size:13px;line-height:1.25;color:var(--muted);white-space:normal;margin-top:3px;letter-spacing:.005em;
+  }
 
   /* motion pass: quiet hover life, pointer spotlight, press feedback */
   .hero:after{
@@ -1093,14 +1105,28 @@
   .seek:hover .track,.th-seek:hover .track{background:rgba(255,255,255,.17)}
   .ripple{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;background:currentColor;opacity:.16;transform:translate(-50%,-50%) scale(0);animation:ripple .55s ease-out forwards}
   @keyframes ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+  /* online search results */
+  .search-row{display:flex;align-items:flex-end;gap:10px}
+  .search-row .field{flex:1;margin-bottom:0}
+  .sheet{max-height:calc(100vh - 48px);overflow:auto}
+  .sc-list{max-height:282px;overflow:auto;margin:12px 0 4px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+  .sc-res{display:flex;align-items:center;gap:12px;padding:8px 10px;border-bottom:1px solid var(--line)}
+  .sc-res:last-child{border-bottom:0}
+  .sc-res img,.sc-art{width:40px;height:40px;border-radius:7px;object-fit:cover;background:var(--panel2);flex:none}
+  .sc-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .sc-txt b{font-size:13px;font-weight:600;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sc-txt span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sc-note{padding:16px;font-size:12.5px;color:var(--muted)}
+  .btn.small{padding:6px 12px;font-size:12px;border-radius:9px}
 </style>
 </head>
 
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <linearGradient id="lgTile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c1c5c"/><stop offset=".55" stop-color="#130e24"/><stop offset="1" stop-color="#0a0714"/></linearGradient>
-  <linearGradient id="lgNote" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff2e7a"/><stop offset=".5" stop-color="#ff6a3d"/><stop offset="1" stop-color="#ffd166"/></linearGradient>
+  <linearGradient id="lgTile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26262a"/><stop offset="1" stop-color="#171719"/></linearGradient>
+  <linearGradient id="lgNote" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e9e4d8"/><stop offset="1" stop-color="#f6f2e9"/></linearGradient>
 </defs></svg>
 
 <div class="bgphoto"></div>
@@ -1120,13 +1146,13 @@
           <circle cx="32" cy="33" r="23" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.4"/>
           <circle cx="32" cy="33" r="17" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1.2"/>
           <path d="M27 42 V23 M46 37 V18 M27 23 L46 18" fill="none" stroke="url(#lgNote)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="22.5" cy="42.5" r="6.2" fill="url(#lgNote)"/><circle cx="22.5" cy="42.5" r="2.1" fill="#130b22"/>
-          <circle cx="41.5" cy="37.5" r="6.2" fill="url(#lgNote)"/><circle cx="41.5" cy="37.5" r="2.1" fill="#130b22"/>
+          <circle cx="22.5" cy="42.5" r="6.2" fill="url(#lgNote)"/><circle cx="22.5" cy="42.5" r="2.1" fill="#171719"/>
+          <circle cx="41.5" cy="37.5" r="6.2" fill="url(#lgNote)"/><circle cx="41.5" cy="37.5" r="2.1" fill="#171719"/>
         </svg>
       </div>
       <div class="brand-txt">
-        <h1>My Music</h1>
-        <p dir="rtl" lang="fa">کتابخانهٔ موسیقی شما</p>
+        <h1>NYXORA</h1>
+        <p class="tagline">Beyond the sound,<br>into the feeling.</p>
       </div>
     </div>
 
@@ -1165,7 +1191,7 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         <span>Add songs</span>
       </button>
-      <button class="btn ghost block" id="onlineBtn" title="Search SoundCloud / Spotify, import from a link">
+      <button class="btn ghost block" id="onlineBtn" title="Search SoundCloud, or add a track link">
         <svg class="strokeicon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 010 18a15 15 0 010-18"/></svg>
         <span>Find music</span>
       </button>
@@ -1358,8 +1384,8 @@
         <svg viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="18" fill="url(#lgTile)"/>
           <path d="M27 42 V23 M46 37 V18 M27 23 L46 18" fill="none" stroke="url(#lgNote)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="22.5" cy="42.5" r="6.2" fill="url(#lgNote)"/><circle cx="22.5" cy="42.5" r="2.1" fill="#130b22"/>
-          <circle cx="41.5" cy="37.5" r="6.2" fill="url(#lgNote)"/><circle cx="41.5" cy="37.5" r="2.1" fill="#130b22"/>
+          <circle cx="22.5" cy="42.5" r="6.2" fill="url(#lgNote)"/><circle cx="22.5" cy="42.5" r="2.1" fill="#171719"/>
+          <circle cx="41.5" cy="37.5" r="6.2" fill="url(#lgNote)"/><circle cx="41.5" cy="37.5" r="2.1" fill="#171719"/>
         </svg>
       </div>
       <span>Now Playing</span>
@@ -1509,29 +1535,28 @@
 
 <div class="modal" id="onlineModal">
   <div class="sheet wide">
-    <h2>Find music online</h2>
-    <p class="sub">Search opens in your normal browser, with your own logins. Nothing is uploaded from this PC.</p>
+    <h2>Find music</h2>
+    <p class="sub">Search SoundCloud here, or paste any track link.</p>
 
-    <div class="field"><label for="onlineQ">Search terms</label><input id="onlineQ" type="text" placeholder="Artist or song name"></div>
-    <div class="online-actions">
-      <a class="btn ghost" id="scSearch" href="https://soundcloud.com/search?q=" target="_blank" rel="noreferrer">Search SoundCloud</a>
-      <a class="btn ghost" id="spSearch" href="https://open.spotify.com/search/" target="_blank" rel="noreferrer">Search Spotify</a>
+    <div class="search-row">
+      <div class="field"><label for="onlineQ">Search terms</label><input id="onlineQ" type="text" placeholder="Artist or song name"></div>
+      <button class="btn ghost" id="scRun">Search</button>
     </div>
+    <div class="sc-list" id="scList" hidden></div>
 
-    <div class="divider"><span>or import a direct link</span></div>
+    <div class="divider"><span>or paste a link</span></div>
     <div class="field">
-      <label for="importUrl">Direct audio link (.mp3, .m4a, .flac, .ogg ...)</label>
-      <input id="importUrl" type="url" placeholder="https://example.com/song.mp3" dir="ltr">
+      <label for="importUrl">SoundCloud track or direct audio link</label>
+      <input id="importUrl" type="url" placeholder="https://soundcloud.com/artist/track" dir="ltr">
     </div>
     <p class="hint">
-      Paste a link that points straight at an audio file: SoundCloud tracks with
-      <b>Download</b> enabled, Bandcamp free downloads, archive.org, or your own server.
+      SoundCloud track pages, direct audio files, Bandcamp downloads and archive.org links all work.
       Max 500 MB. Spotify streams are copy-protected and cannot be downloaded.
     </p>
 
     <div class="acts">
       <button class="btn ghost" id="onlineClose">Close</button>
-      <button class="btn primary" id="importBtn">Download &amp; add</button>
+      <button class="btn primary" id="importBtn">Add link</button>
     </div>
   </div>
 </div>
@@ -2507,7 +2532,7 @@
       navigator.mediaSession.metadata = new MediaMetadata({
         title: titleOf(song),
         artist: song.artist || 'Unknown artist',
-        album: song.album || 'My Music Library',
+        album: song.album || 'NYXORA',
         artwork: art
       });
       if (sessionHooked) return;
@@ -2539,8 +2564,8 @@
   }
 
   function setDocTitle(){
-    if (!current){ document.title = 'My Music Library'; return; }
-    document.title = (audio.paused ? '' : '\u25B6 ') + titleOf(current) + ' \u2014 My Music Library';
+    if (!current){ document.title = 'NYXORA'; return; }
+    document.title = (audio.paused ? '' : '\u25B6 ') + titleOf(current) + ' - NYXORA';
     try {
       if ('mediaSession' in navigator){
         navigator.mediaSession.playbackState = audio.paused ? 'paused' : 'playing';
@@ -3317,51 +3342,85 @@
   });
 
   /* online search + import */
-  function updateOnlineLinks(){
-    var q = ($('onlineQ').value || $('search').value || '').trim();
-    $('scSearch').href = 'https://soundcloud.com/search?q=' + encodeURIComponent(q);
-    $('spSearch').href = 'https://open.spotify.com/search/' + encodeURIComponent(q);
-  }
   function openOnline(){
     $('onlineModal').classList.add('show');
     $('onlineQ').value = query || '';
-    updateOnlineLinks();
     setTimeout(function(){ $('onlineQ').focus(); }, 60);
   }
   function closeOnline(){ $('onlineModal').classList.remove('show'); }
 
-  $('onlineBtn').addEventListener('click', openOnline);
-  $('onlineClose').addEventListener('click', closeOnline);
-  $('onlineModal').addEventListener('click', function(e){ if (e.target === this) closeOnline(); });
-  $('onlineQ').addEventListener('input', updateOnlineLinks);
-  $('onlineQ').addEventListener('keydown', function(e){
-    if (e.key === 'Enter'){ e.preventDefault(); $('scSearch').click(); }
-  });
+  function searchNote(txt){
+    var box = $('scList');
+    box.hidden = false;
+    box.innerHTML = '<div class="sc-note">' + esc(txt) + '</div>';
+  }
 
-  $('importBtn').addEventListener('click', function(){
-    var url = $('importUrl').value.trim();
-    if (!url){ toast('Paste a direct audio link first', true); return; }
+  function runSearch(){
+    var q = ($('onlineQ').value || '').trim();
+    if (q.length < 2){ toast('Type at least two letters', true); return; }
+    searchNote('Searching SoundCloud...');
 
-    var btn = this, label = btn.textContent;
+    api('/api/search?q=' + encodeURIComponent(q)).then(function(res){
+      if (!res || res.error){ searchNote((res && res.error) || 'Search failed'); return; }
+      var items = res.results || [];
+      if (!items.length){ searchNote('Nothing found. Try another spelling.'); return; }
+
+      var html = '';
+      for (var i = 0; i < items.length; i++){
+        var t = items[i];
+        html += '<div class="sc-res" data-url="' + esc(t.url) + '">' +
+          (t.art ? '<img src="' + esc(t.art) + '" alt="" loading="lazy">' : '<div class="sc-art"></div>') +
+          '<div class="sc-txt"><b dir="auto">' + esc(t.title) + '</b>' +
+          '<span dir="auto">' + esc(t.artist || 'Unknown artist') + '  ·  ' + fmt(t.duration || 0) + '</span></div>' +
+          '<button class="btn ghost small" data-add>Add</button>' +
+        '</div>';
+      }
+      $('scList').innerHTML = html;
+      $('scList').hidden = false;
+    })['catch'](function(){
+      searchNote('Could not reach SoundCloud. Check your connection.');
+    });
+  }
+
+  function addLink(url, btn){
+    if (!url){ toast('Paste a SoundCloud or audio link first', true); return; }
+    var label = btn.textContent;
     btn.disabled = true;
-    btn.textContent = 'Downloading...';
+    btn.textContent = 'Adding...';
 
     api('/api/import?url=' + encodeURIComponent(url), { method: 'POST' }).then(function(item){
       btn.disabled = false;
       btn.textContent = label;
       if (!item || item.error){
-        toast((item && item.error) || 'Download failed', true);
+        toast((item && item.error) || 'Could not add that link', true);
         return;
       }
       $('importUrl').value = '';
       closeOnline();
-      toast('Downloaded: ' + (item.title || item.name || 'song'));
+      toast('Added: ' + (item.title || item.name || 'song'));
       load();
     })['catch'](function(err){
       btn.disabled = false;
       btn.textContent = label;
-      toast(err.message || 'Download failed', true);
+      toast(err.message || 'Could not add that link', true);
     });
+  }
+
+  $('onlineBtn').addEventListener('click', openOnline);
+  $('onlineClose').addEventListener('click', closeOnline);
+  $('onlineModal').addEventListener('click', function(e){ if (e.target === this) closeOnline(); });
+  $('scRun').addEventListener('click', runSearch);
+  $('onlineQ').addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); runSearch(); }
+  });
+  $('scList').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-add]');
+    if (!btn) return;
+    var row = btn.closest('.sc-res');
+    if (row) addLink(row.getAttribute('data-url'), btn);
+  });
+  $('importBtn').addEventListener('click', function(){
+    addLink($('importUrl').value.trim(), this);
   });
 
   /* modal */

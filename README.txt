@@ -1,10 +1,11 @@
-MY MUSIC LIBRARY  -  a real Windows app
+NYXORA
+Beyond the sound, into the feeling.
 =======================================
-Made by Bardiya
+A real Windows music player. Made by Bardiya.
 
 Start it
 --------
-Double-click  MyMusicLibrary.exe   (or the "My Music" desktop shortcut, or start.bat).
+Double-click  NYXORA.exe   (or start.bat).
 
 It is a normal Windows window. No browser tab, no address bar, no internet needed.
 The tiny web server runs inside the app on 127.0.0.1 and picks a free port by itself,
@@ -18,11 +19,11 @@ What you can do
   and pick up the colours of the current cover art.
 - Theater view: a full-screen "now playing" stage with big art, spinning vinyl,
   mirrored visualizer, seek / volume and the up-next queue.
-- A new glass / aurora look with a bundled Vazirmatn font for Persian titles,
+- A quiet dark studio look with a bundled Vazirmatn font for Persian titles,
   a brand-new app icon and a matching logo in the sidebar.
 - Delete a song, or open the songs folder.
-- Find music: search SoundCloud or Spotify in your own browser, and download any
-  direct audio link straight into your library.
+- Find music: search SoundCloud inside the app and press Add, or paste a
+  SoundCloud track link / direct audio link to download it into your library.
 
 Native window features
 ----------------------
@@ -36,7 +37,7 @@ Native window features
   next, previous, open songs folder, exit.
 - Window size, position, pin, fullscreen and mini mode are remembered next time.
 - Only one copy runs at a time. Launching again just brings the window back.
-- Rounded corners on Windows 11, glass panels, animated colour glow, dark theme.
+- Rounded corners on Windows 11, flat graphite panels, dark theme.
 
 Keyboard
 --------
@@ -60,10 +61,11 @@ data\library.json titles, artists, favourites, embedded cover art
 desktop\src\      C# source of the app (WinForms + WebView2)
 app\index.html    the interface
 app\vazirmatn.woff2  bundled Persian / Latin UI font (Vazirmatn, OFL licence)
+app\nyxora-serif.woff2  italic display font for the slogan (Cormorant Garamond, OFL)
 app\favicon.png   small logo used by the browser tab
 app.ico           multi-size app icon (16 - 256 px)
 
-Window state and WebView cache: %LOCALAPPDATA%\MyMusicLibrary\
+Window state and WebView cache: %LOCALAPPDATA%\NYXORA\
 Nothing is uploaded anywhere. Your files never leave this PC.
 
 Optional: the old browser mode

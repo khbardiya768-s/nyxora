@@ -55,6 +55,8 @@ public sealed class LocalServer : IDisposable
         Directory.CreateDirectory(_dataDir);
         if (!File.Exists(_libFile))
             File.WriteAllText(_libFile, "[]", new UTF8Encoding(false));
+
+        SoundCloud.Init(_dataDir);
     }
 
     public int Start()
@@ -166,6 +168,9 @@ public sealed class LocalServer : IDisposable
                 return;
             case "/api/import":
                 HandleImport(ctx);
+                return;
+            case "/api/search":
+                HandleSearch(ctx);
                 return;
             case "/api/open-folder":
                 try { Process.Start(new ProcessStartInfo("explorer.exe", $"\"{_mediaDir}\"") { UseShellExecute = true }); }
@@ -389,11 +394,17 @@ public sealed class LocalServer : IDisposable
             return;
         }
 
+        if (SoundCloud.IsTrackUrl(uri))
+        {
+            HandleSoundCloudImport(ctx, uri);
+            return;
+        }
+
         var dest = "";
         try
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, uri);
-            request.Headers.UserAgent.ParseAdd("Mozilla/5.0 (Windows NT 10.0; Win64; x64) MyMusicLibrary/2.0");
+            request.Headers.UserAgent.ParseAdd("Mozilla/5.0 (Windows NT 10.0; Win64; x64) NYXORA/2.0");
 
             using var response = Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead)
                 .GetAwaiter().GetResult();
@@ -479,6 +490,42 @@ public sealed class LocalServer : IDisposable
         {
             if (dest.Length > 0) TryDelete(dest);
             SendJson(ctx, new JsonObject { ["error"] = "Download failed: " + ex.Message });
+        }
+    }
+
+    private void HandleSoundCloudImport(HttpListenerContext ctx, Uri uri)
+    {
+        try
+        {
+            var item = SoundCloud.ImportAsync(uri, _mediaDir, CancellationToken.None).GetAwaiter().GetResult();
+            var lib = ReadLibrary();
+            lib.Add(item.DeepClone());
+            WriteLibrary(lib);
+            SendJson(ctx, item);
+        }
+        catch (Exception ex)
+        {
+            SendJson(ctx, new JsonObject { ["error"] = ex.Message });
+        }
+    }
+
+    private void HandleSearch(HttpListenerContext ctx)
+    {
+        var query = (ctx.Request.QueryString["q"] ?? "").Trim();
+        if (query.Length < 2)
+        {
+            SendJson(ctx, new JsonObject { ["error"] = "Type at least two letters" });
+            return;
+        }
+
+        try
+        {
+            var results = SoundCloud.SearchAsync(query, 15, CancellationToken.None).GetAwaiter().GetResult();
+            SendJson(ctx, new JsonObject { ["results"] = results });
+        }
+        catch (Exception ex)
+        {
+            SendJson(ctx, new JsonObject { ["error"] = ex.Message });
         }
     }
 

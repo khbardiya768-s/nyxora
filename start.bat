@@ -1,4 +1,4 @@
 @echo off
 cd /d "%~dp0"
-start "" "%~dp0MyMusicLibrary.exe"
+start "" "%~dp0NYXORA.exe"
 exit

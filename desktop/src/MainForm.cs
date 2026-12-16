@@ -10,7 +10,7 @@ namespace MyMusicLibrary;
 
 public sealed class MainForm : Form
 {
-    public const string WindowTitle = "My Music Library";
+    public const string WindowTitle = "NYXORA";
 
     private const int WS_THICKFRAME = 0x00040000;
     private const int WS_MINIMIZEBOX = 0x00020000;
@@ -35,9 +35,15 @@ public sealed class MainForm : Form
     public MainForm()
     {
         _root = AppContext.BaseDirectory;
-        var local = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "MyMusicLibrary");
+        var roaming = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        var local = Path.Combine(roaming, "NYXORA");
+        var legacy = Path.Combine(roaming, "MyMusicLibrary");
+        try
+        {
+            if (!Directory.Exists(local) && Directory.Exists(legacy))
+                Directory.Move(legacy, local);
+        }
+        catch { }
         Directory.CreateDirectory(local);
         _stateFile = Path.Combine(local, "window.json");
         _webDataDir = Path.Combine(local, "WebView2");
@@ -174,7 +180,7 @@ public sealed class MainForm : Form
         catch (Exception ex)
         {
             MessageBox.Show(
-                "The library window could not start.\r\n\r\n" + ex.Message,
+                "NYXORA could not start.\r\n\r\n" + ex.Message,
                 WindowTitle,
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);

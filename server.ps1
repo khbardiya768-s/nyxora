@@ -1,5 +1,5 @@
 <#
-  My Music Library - a tiny private local server.
+  NYXORA - a tiny private local server.
   Start it by double-clicking "start.bat".
   Songs are stored in the "media" folder, the index lives in "data\library.json".
 #>
@@ -338,7 +338,7 @@ try {
 
 Write-Host ''
 Write-Host '  ===============================================' -ForegroundColor DarkGray
-Write-Host '   My Music Library is running' -ForegroundColor Green
+Write-Host '   NYXORA is running' -ForegroundColor Green
 Write-Host "   Open:  http://localhost:$Port/" -ForegroundColor Cyan
 Write-Host "   Songs: $mediaDir" -ForegroundColor DarkGray
 Write-Host '   Keep this window open. Press Ctrl+C to stop.' -ForegroundColor DarkGray
